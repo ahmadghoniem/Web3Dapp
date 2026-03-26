@@ -8,8 +8,7 @@ A minimal, full-stack Web3 starter project designed to demonstrate robust dApp a
 ![Wagmi](https://img.shields.io/badge/Wagmi-2.0-grey)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-<!-- Replace with actual screenshot -->
-<img width="1200" alt="0xCounter Dashboard" src="https://via.placeholder.com/1200x600.png?text=0xCounter+Dashboard+Placeholder" />
+<img width="733" height="477" alt="Screenshot 2026-01-08 214954" src="https://github.com/user-attachments/assets/9f2bd70d-fa3f-480a-a0ad-976f5bab9de8" />
 
 ## 🌟 Key Features
 
