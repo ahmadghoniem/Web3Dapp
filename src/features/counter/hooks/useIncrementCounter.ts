@@ -1,7 +1,7 @@
 // src/components/WriteInc.tsx
 import { useWriteCounterInc, useWriteCounterIncBy } from "@/config/generated"
 import { watchChainId } from "@wagmi/core"
-import { useCallback } from "react"
+import { useCallback, useEffect } from "react"
 import { useChainId, useConfig, useWaitForTransactionReceipt } from "wagmi"
 
 export default function useIncrementCounter() {
@@ -59,11 +59,15 @@ export default function useIncrementCounter() {
     })
   }
 
-  watchChainId(config, {
-    onChange: () => {
-      resetAll()
-    }
-  })
+  // Reset transaction state when user switches chain in MetaMask
+  useEffect(() => {
+    const unwatch = watchChainId(config, {
+      onChange: () => {
+        resetAll()
+      }
+    })
+    return unwatch
+  }, [config, resetAll])
 
   return {
     handleInc,

@@ -31,7 +31,7 @@ export function useCounterEvents(options: UseCounterEventsOptions = {}) {
       const from = page * itemsPerPage
       const to = from + itemsPerPage - 1
 
-      if (!isDeployed) return { events: [], totalCount: 0 } // avoid querying if contract address is not deployed
+      if (!isDeployed) return { events: [], totalCount: 0 }
 
       const { data, error, count } = await supabase
         .from("counter_events")

@@ -1,7 +1,5 @@
 # 0xCounter
 
-# 0xCounter
-
 A minimal, full-stack Web3 starter project designed to demonstrate robust dApp architecture. This project serves as a reference implementation for handling real-time blockchain events and ensuring data consistency via backlog synchronization.
 
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
@@ -28,7 +26,10 @@ A minimal, full-stack Web3 starter project designed to demonstrate robust dApp a
   Shows how to resolve ENS names and avatars for improved user experience.
 
 - **🔗 Multi-Chain Configuration**
-  Pre-configured for both local development (Hardhat) and testnets (Sepolia), ensuring a smooth developer experience.
+  Pre-configured for local development (Hardhat), Sepolia, and Base Sepolia testnets. Network switching is fully reactive — switching chains in MetaMask automatically syncs the app state via wagmi's `chainChanged` event.
+
+- **👛 Custom Wallet UI**
+  Replaces RainbowKit's default account button with a fully custom implementation: balance display, chain name, address dropdown with copy/Etherscan/network-switch/disconnect actions, and a Sepolia-only faucet shortcut.
 
 ## 🛠️ Technology Stack
 
@@ -42,7 +43,7 @@ A minimal, full-stack Web3 starter project designed to demonstrate robust dApp a
 ### Web3 Integration
 
 - **Wagmi & Viem**: The best-in-class hooks and low-level interfaces for Ethereum.
-- **RainbowKit**: Beautiful, accessible wallet connection choices.
+- **RainbowKit**: Wallet connection modal, used with a fully custom `ConnectButton.Custom` render.
 
 ### Data & Infrastructure
 
@@ -80,11 +81,14 @@ The application employs a dual-indexing strategy to ensure no data is lost, comb
 ├── public/                 # Static assets
 ├── src/
 │   ├── components/         # Reusable UI components
-│   ├── config/             # App configuration
+│   │   ├── AddressDropdown.tsx   # Custom address menu (copy, explorer, network switch, disconnect)
+│   │   ├── FaucetButton.tsx      # Sepolia faucet shortcut
+│   │   └── RainbowKitConnectButton.tsx  # Custom ConnectButton.Custom render
+│   ├── config/             # App configuration (wagmi, generated contract hooks)
 │   ├── features/           # Feature-based logic
 │   │   ├── counter/        # Counter specific logic & UI
 │   │   ├── counter-events/ # Event processing & history
-│   │   └── identity/       # User identity & authentication
+│   │   └── identity/       # User identity & ENS resolution
 │   ├── hooks/              # Global React hooks
 │   ├── lib/                # Utilities
 │   ├── services/           # External service integrations (Supabase)
@@ -99,9 +103,7 @@ The application employs a dual-indexing strategy to ensure no data is lost, comb
 ### Prerequisites
 
 - Node.js (v18+)
-- Metamask or another Web3 wallet
-
-### Installation
+- MetaMask or another Web3 wallet
 
 ### Installation
 
@@ -168,6 +170,10 @@ If you notice that `useWatchContractEvent` isn't firing on Sepolia, check your R
 - **The Issue**: Public `https` endpoints often rely on polling, which can be slow or inconsistent, causing the app to miss real-time events.
 - **The Fix**: Explicitly configure a **WebSocket (`wss://`)** transport in `wagmi.config.ts` (and your Hardhat vars). This establishes a persistent connection, allowing the node to push events to your client instantly.
 
+### Network Switching
+
+Chain switching is handled automatically via MetaMask's `chainChanged` event — wagmi picks it up and all hooks (`useChainId`, `useBalance`, contract reads) update reactively without any manual intervention. The app only reacts to chains declared in `wagmiConfig.chains` (`hardhat`, `sepolia`, `baseSepolia`); switching to any other network shows a "Wrong Network" state.
+
 ### Local Development Pitfalls
 
-- **"Contract not found" after restart**: Restarting the local Hardhat node (`pnpm hardhat:node`) wipes the local blockchain state. You **must** redeploy your contracts (`pnpm hardhat:deploy`) and reset your Metamask account's nonce (Settings > Advanced > Clear Activity Tab Data) after every restart.
+- **"Contract not found" after restart**: Restarting the local Hardhat node (`pnpm hardhat:node`) wipes the local blockchain state. You **must** redeploy your contracts (`pnpm hardhat:deploy`) and reset your MetaMask account's nonce (Settings > Advanced > Clear Activity Tab Data) after every restart.
