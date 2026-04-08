@@ -1,5 +1,7 @@
 # 0xCounter
 
+[![View Live](https://img.shields.io/badge/View_Live-0xCounter-blue?style=for-the-badge)](https://0xcounter.vercel.app/)
+
 A minimal, full-stack Web3 starter project designed to demonstrate robust dApp architecture. This project serves as a reference implementation for handling real-time blockchain events and ensuring data consistency via backlog synchronization.
 
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
