@@ -4,18 +4,19 @@ import { FileCode2 } from "lucide-react"
 interface CounterCardPlaceholderProps {
   isConnected: boolean
   isDeployed: boolean
+  chainName: string
 }
 
 export default function CounterCardPlaceholder({
   isConnected,
-  isDeployed
+  isDeployed,
+  chainName
 }: CounterCardPlaceholderProps) {
   let message = "Loading..."
   if (!isConnected) {
-    message =
-      "Connect your wallet to read the counter state and send increment transactions on local Hardhat or testnets like Sepolia."
+    message = `Connect your wallet to read the counter state and send increment transactions on ${chainName}.`
   } else if (!isDeployed) {
-    message = "No contract deployed on Hardhat local network."
+    message = `No contract deployed on ${chainName}.`
   }
 
   return (
